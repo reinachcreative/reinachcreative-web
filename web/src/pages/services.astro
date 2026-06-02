@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const services = [
+	{
+		number: '01',
+		title: 'Brand Identity',
+		description:
+			'Logo design, visual systems, brand guidelines, and everything that makes your brand unmistakable. From first concept to comprehensive standards — built to last.',
+	},
+	{
+		number: '02',
+		title: 'Print Design',
+		description:
+			'Brochures, packaging, posters, and editorial layouts crafted with care. Tangible design that commands attention in a world saturated with screens.',
+	},
+	{
+		number: '03',
+		title: 'Art Direction',
+		description:
+			'Strategic visual direction for campaigns, photoshoots, and publications. Ensuring every element works together to tell a coherent, compelling story.',
+	},
+	{
+		number: '04',
+		title: 'Digital Design',
+		description:
+			'Social media assets, digital campaigns, and online collateral designed for impact across every screen and platform — consistent, bold, and on-brand.',
+	},
+];
+---
+
+<Layout title="Services">
+	<section class="px-8 pt-16 pb-10 border-b border-black">
+		<p class="text-xs tracking-[0.2em] uppercase text-gray-400 mb-6">What I Do</p>
+		<h1 class="font-serif text-[clamp(3rem,9vw,9rem)] leading-none">Services</h1>
+	</section>
+
+	<section>
+		{services.map((service) => (
+			<div class="border-b border-black px-8 py-12 grid grid-cols-1 md:grid-cols-[60px_1fr_2fr] gap-6 md:gap-12 items-start hover:bg-black hover:text-white transition-colors group cursor-default">
+				<span class="text-xs tracking-[0.15em] text-gray-400 group-hover:text-gray-600 pt-2">{service.number}</span>
+				<h2 class="font-serif text-3xl md:text-4xl">{service.title}</h2>
+				<p class="text-lg text-gray-600 group-hover:text-gray-300 leading-relaxed">{service.description}</p>
+			</div>
+		))}
+	</section>
+
+	<section class="px-8 py-24 text-center border-b border-black">
+		<p class="font-serif text-3xl md:text-4xl mb-10">Ready to start something?</p>
+		<a
+			href="/contact"
+			class="inline-block px-10 py-4 bg-black text-white text-xs tracking-[0.2em] uppercase hover:bg-gray-800 transition-colors"
+		>Get in Touch</a>
+	</section>
+</Layout>

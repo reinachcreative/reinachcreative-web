@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+const { title = 'Reinach Creative' } = Astro.props;
 ---
 
 <!doctype html>
@@ -9,9 +10,26 @@ import '../styles/global.css';
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro + Qwik</title>
+		<title>{title === 'Reinach Creative' ? title : `${title} — Reinach Creative`}</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
 	</head>
-	<body class="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100 text-gray-900 flex items-center justify-center antialiased">
-		<slot />
+	<body class="bg-white text-black antialiased font-sans">
+		<nav class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-5 bg-white border-b border-black">
+			<a href="/" class="text-sm font-medium tracking-[0.2em] uppercase">Reinach Creative</a>
+			<ul class="flex gap-8 text-xs tracking-[0.2em] uppercase">
+				<li><a href="/portfolio" class="hover:opacity-40 transition-opacity">Portfolio</a></li>
+				<li><a href="/services" class="hover:opacity-40 transition-opacity">Services</a></li>
+				<li><a href="/contact" class="hover:opacity-40 transition-opacity">Contact</a></li>
+			</ul>
+		</nav>
+		<main class="pt-[57px] min-h-screen">
+			<slot />
+		</main>
+		<footer class="border-t border-black px-8 py-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs tracking-[0.15em] uppercase text-gray-500">
+			<span>© 2026 Reinach Creative</span>
+			<a href="mailto:hello@reinachcreative.com" class="hover:text-black transition-colors">hello@reinachcreative.com</a>
+		</footer>
 	</body>
 </html>

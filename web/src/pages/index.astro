@@ -1,12 +1,46 @@
 ---
-import { Counter } from '../components/Counter';
-import Title from '../components/Title.astro';
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout>
-	<main class="flex flex-col items-center gap-12 px-6 py-16">
-		<Title />
-		<Counter client:visible />
-	</main>
+<Layout title="Reinach Creative">
+	<!-- Hero -->
+	<section class="min-h-[85vh] flex flex-col justify-end px-8 pb-20 border-b border-black">
+		<p class="text-xs tracking-[0.2em] uppercase text-gray-400 mb-8">Graphic Design Studio</p>
+		<h1 class="font-serif text-[clamp(3.5rem,11vw,11rem)] leading-[0.9] tracking-tight">
+			Design that<br />
+			<em>moves</em><br />
+			people.
+		</h1>
+	</section>
+
+	<!-- Bio -->
+	<section class="px-8 py-24 grid grid-cols-1 md:grid-cols-2 gap-16 border-b border-black">
+		<div>
+			<p class="text-xs tracking-[0.2em] uppercase text-gray-400 mb-10">About</p>
+			<p class="font-serif text-3xl md:text-4xl leading-snug">
+				I'm [Your Name], a graphic designer crafting bold identities and compelling visuals.
+			</p>
+			<a
+				href="/portfolio"
+				class="inline-block mt-10 text-xs tracking-[0.2em] uppercase border-b border-black pb-1 hover:opacity-40 transition-opacity"
+			>View Work →</a>
+		</div>
+		<div class="md:pt-16">
+			<p class="text-lg leading-relaxed text-gray-600 mb-6">
+				[Placeholder bio — replace this with your story.] Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, ut enim ad minim veniam.
+			</p>
+			<p class="text-lg leading-relaxed text-gray-600">
+				Based in [Your City], I work with brands, studios, and individuals who believe design is more than decoration — it's a language. Whether building a brand from scratch or refining an existing identity, every project begins with a question: what do you want people to <em>feel</em>?
+			</p>
+		</div>
+	</section>
+
+	<!-- CTA strip -->
+	<section class="px-8 py-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+		<p class="font-serif text-2xl md:text-3xl">Have a project in mind?</p>
+		<a
+			href="/contact"
+			class="px-10 py-4 bg-black text-white text-xs tracking-[0.2em] uppercase hover:bg-gray-800 transition-colors"
+		>Get in Touch</a>
+	</section>
 </Layout>
